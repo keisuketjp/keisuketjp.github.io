@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://keisuketjp.github.io/sitemap.xml
