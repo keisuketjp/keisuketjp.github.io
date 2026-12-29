@@ -83,9 +83,7 @@ nav_order: 2
   Domestic Conference Papers &amp; Presentations
 </h2>
 
-{% bibliography --query @inproceedings[abbr=JSAE] %}
-
-{% bibliography --query @misc %}
+{% bibliography --query @*[domestic=true] %}
 
 <h2 id="invited-talks" class="pub-section">
   Invited Talks &amp; Technical Presentations
