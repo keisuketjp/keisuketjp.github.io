@@ -9,7 +9,7 @@ subtitle: >
 
 profile:
   align: right
-  image: "SUBARU阿部_顔写真２.jpg"
+  image: "keisuke.jpg"
   image_circular: false
   more_info: >
 
