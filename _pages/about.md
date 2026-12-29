@@ -9,7 +9,7 @@ subtitle: >
 
 profile:
   align: right
-  image: prof_pic.jpg
+  image: "SUBARU阿部_顔写真２.jpg"
   image_circular: false
   more_info: >
 
