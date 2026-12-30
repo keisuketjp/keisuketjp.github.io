@@ -1,0 +1,64 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+{% if site.enable_google_verification %}
+  <meta name="google-site-verification" content="{{ site.google_site_verification | escape }}">
+{% endif %}
+
+{% if site.enable_bing_verification %}
+  <meta name="msvalidate.01" content="{{ site.bing_site_verification | escape }}">
+{% endif %}
+
+{% assign seo_path = page.url | remove: 'index.html' %}
+
+{% case seo_path %}
+
+  {% when '/' %}
+
+    {% assign seo_title = 'Keisuke Abe, Ph.D. | Structural Dynamics & Automotive NVH' %}
+
+    {% assign seo_desc = 'Keisuke Abe studies how vibrational energy travels through structures at the University of Michigan. His work focuses on automotive noise and vibration control.' %}
+
+  {% when '/projects/' %}
+
+    {% assign seo_title = 'Research | Structural Intensity & Wave Control | Keisuke Abe' %}
+
+    {% assign seo_desc = 'Explore how Keisuke Abe uses instantaneous structural intensity to trace vibration through frames, joints, and panels and guide elastic waves.' %}
+
+  {% when '/publications/' %}
+
+    {% assign seo_title = 'Publications | Keisuke Abe, Ph.D.' %}
+
+    {% assign seo_desc = 'Find journal articles, conference papers, and the doctoral dissertation by Keisuke Abe on vibrational energy flow and structure-borne noise.' %}
+
+  {% when '/awards/' %}
+
+    {% assign seo_title = 'Awards | Keisuke Abe, Ph.D.' %}
+
+    {% assign seo_desc = 'Explore awards recognizing Keisuke Abe for research and presentations on vehicle noise, vibration, and structural dynamics.' %}
+
+  {% when '/patents/' %}
+
+    {% assign seo_title = 'Automotive Patents | Keisuke Abe, Ph.D.' %}
+
+    {% assign seo_desc = 'Browse Japanese patents and published PCT applications by Keisuke Abe and colleagues at SUBARU on vehicle structures, vibration control, and test equipment.' %}
+
+  {% when '/cv/' %}
+
+    {% assign seo_title = 'Curriculum Vitae | Keisuke Abe, Ph.D.' %}
+
+    {% assign seo_desc = 'View the education and professional experience of Keisuke Abe, including his work at SUBARU and the University of Michigan.' %}
+
+  {% else %}
+
+    {% assign seo_title = page.title | default: site.title %}
+    {% assign seo_desc = page.description | default: site.description %}
+
+{% endcase %}
+
+<title>{{ seo_title | escape }}</title>
+
+<meta name="author" content="Keisuke Abe">
+
+<meta name="description" content="{{ seo_desc | strip | escape }}">
