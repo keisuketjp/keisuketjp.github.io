@@ -54,7 +54,7 @@ nav_order: 2
 
 <div class="pub-navigation">
   <a href="#dissertation">Doctoral Dissertation</a>
-  <a href="#journal-articles">Journal Articles</a>
+  <a href="#journal-articles">Journal Articles &amp; SAE Technical Papers</a>
   <a href="#international-conferences">International Conferences</a>
   <a href="#domestic-conferences">Domestic Conferences</a>
   <a href="#invited-talks">Invited Talks</a>
@@ -68,16 +68,16 @@ nav_order: 2
 {% bibliography --query @phdthesis %}
 
 <h2 id="journal-articles" class="pub-section">
-  Journal Articles
+  Journal Articles &amp; SAE Technical Papers
 </h2>
 
-{% bibliography --query @article[abbr!=SUBARU] %}
+{% bibliography --query @article[abbr!=SUBARU],@inproceedings[abbr=SAE] %}
 
 <h2 id="international-conferences" class="pub-section">
   International Conference Papers
 </h2>
 
-{% bibliography --query @inproceedings[abbr!=JSAE] %}
+{% bibliography --query @inproceedings[abbr!=JSAE,abbr!=SAE] %}
 
 <h2 id="domestic-conferences" class="pub-section">
   Domestic Conference Papers &amp; Presentations
@@ -88,6 +88,29 @@ nav_order: 2
 <h2 id="invited-talks" class="pub-section">
   Invited Talks &amp; Technical Presentations
 </h2>
+
+<h3 class="talk-year">2026</h3>
+
+<div class="talk-entry">
+  <div class="talk-title">
+    Using Non-Contact Vibration Measurements
+    to Reduce Structure-Borne Noise in Vehicles
+  </div>
+  <div>Keisuke Abe</div>
+  <div class="talk-venue">
+    SUBARU × Polytec Joint Webinar
+  </div>
+  <div>Online · April 3, 2026</div>
+  <div>
+    Automated vibration measurements on vehicle body panels
+    using RoboVib and visualization of vibrational energy flow
+    using instantaneous structural intensity.
+  </div>
+  <a href="https://guide.jsae.or.jp/seminar/39409/"
+     target="_blank" rel="noopener">
+     Seminar details (Japanese)
+  </a>
+</div>
 
 <h3 class="talk-year">2025</h3>
 
@@ -102,10 +125,6 @@ nav_order: 2
     10th BEFORE REALITY Conference
   </div>
   <div>Munich, Germany</div>
-  <a href="https://www.beta-cae.com/events/c10pdf/10th_before_reality_book_of_abstracts.pdf#page=99"
-     target="_blank" rel="noopener">
-     Abstract
-  </a>
 </div>
 
 <div class="talk-entry">
@@ -143,25 +162,9 @@ nav_order: 2
   </div>
   <div>Keisuke Abe</div>
   <div class="talk-venue">
-    Altair Technology Conference (ATC) APAC 2023
-  </div>
-  <div>Asia-Pacific</div>
-</div>
-
-<div class="talk-entry">
-  <div class="talk-title">
-    Vehicle Interior Noise Reduction Technology
-    Based on Vibrational Energy Propagation Analysis
-  </div>
-  <div>Keisuke Abe</div>
-  <div class="talk-venue">
     Altair Technology Conference (ATC) Korea 2023
   </div>
   <div>Korea</div>
-  <a href="https://altair.de/docs/default-source/resource-library/ko-atc-korea-2023_abstract-%281%29-pdf.pdf?sfvrsn=7bf5beac_0#page=10"
-     target="_blank" rel="noopener">
-     Abstract
-  </a>
 </div>
 
 <div class="talk-entry">
