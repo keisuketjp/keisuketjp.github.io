@@ -98,7 +98,7 @@ I am a mechanical engineer and researcher specializing in structural dynamics an
 
 My research focuses on understanding and controlling vibrational energy flow in mechanical structures. In particular, I have been developing methods to visualize transient energy propagation using instantaneous structural intensity.
 
-Since joining SUBARU Corporation in 2013, I have been engaged in vehicle structural development, vibration analysis, and the development of computer-aided engineering (CAE) methodologies.
+Since joining SUBARU Corporation in 2012, I have been engaged in vehicle structural development, vibration analysis, and the development of computer-aided engineering (CAE) methodologies.
 
 I am currently conducting research at the University of Michigan, exploring structural design approaches for controlling elastic wave propagation.
 
