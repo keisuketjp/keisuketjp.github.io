@@ -359,20 +359,16 @@ the influence of structural geometry on energy transport.
   <span>Finite Element Analysis</span>
 </div>
 
-{% assign video01 = site.static_files | where: "path", "/assets/video/si.mp4" | first %}
-{% if video01 %}
 <figure class="ka-video">
   <video controls muted playsinline loop preload="metadata"
          aria-label="Instantaneous structural intensity simulation">
-    <source src="{{ video01.path | relative_url }}" type="video/mp4">
-    <a href="{{ video01.path | relative_url }}">Download video</a>
+    <source src="{{ '/assets/video/si.mp4' | relative_url }}" type="video/mp4">
+    <a href="{{ '/assets/video/si.mp4' | relative_url }}">Download video</a>
   </video>
   <figcaption>
-    Visualization of transient vibrational energy flow
-    using instantaneous structural intensity.
+    Out-of-plane displacement (left) and instantaneous structural intensity (right) in a steel plate after impact. Arrows indicate energy flow.
   </figcaption>
 </figure>
-{% endif %}
 
 <div class="ka-paper">
   <div class="ka-paper-label">Selected Publication</div>
@@ -433,20 +429,18 @@ paths with numerical predictions.
   <span>Model Validation</span>
 </div>
 
-{% assign video02 = site.static_files | where: "path", "/assets/video/measurement.mp4" | first %}
-{% if video02 %}
 <figure class="ka-video">
   <video controls muted playsinline loop preload="metadata"
-         aria-label="Experimental structural intensity measurements">
-    <source src="{{ video02.path | relative_url }}" type="video/mp4">
-    <a href="{{ video02.path | relative_url }}">Download video</a>
+         aria-label="Illustration of a three-head laser Doppler vibrometer scanning a plate">
+    <source src="{{ '/assets/video/measurement.mp4' | relative_url }}" type="video/mp4">
+    <a href="{{ '/assets/video/measurement.mp4' | relative_url }}">Download video</a>
   </video>
   <figcaption>
-    Experimental investigation of vibrational energy
-    propagation in a flat structure.
+    Three laser heads scan the plate one point at a time to measure vibration velocity in three directions.
+    The animation uses a simplified grid. Photo from
+    <a href="https://doi.org/10.11351/jsaeronbun.56.1016" target="_blank" rel="noopener noreferrer">Abe, Yamada &amp; Yamazaki, JSAE 2025, Fig. 6</a>.
   </figcaption>
 </figure>
-{% endif %}
 
 <div class="ka-paper">
   <div class="ka-paper-label">Selected Publications</div>
@@ -518,20 +512,14 @@ that reduce energy transmission to noise-radiating panels.
   <span>Transmission Impedance</span>
 </div>
 
-{% assign video03 = site.static_files | where: "path", "/assets/video/transmission.mp4" | first %}
-{% if video03 %}
-<figure class="ka-video">
-  <video controls muted playsinline loop preload="metadata"
-         aria-label="Energy transmission through structural joints">
-    <source src="{{ video03.path | relative_url }}" type="video/mp4">
-    <a href="{{ video03.path | relative_url }}">Download video</a>
-  </video>
-  <figcaption>
-    Vibrational energy transmission from a frame
-    to a panel through structural joints.
-  </figcaption>
+<figure class="ka-video" style="max-width: 850px; margin: 26px auto;">
+  <a href="{{ '/assets/img/transmission.webp' | relative_url }}" target="_blank" rel="noopener">
+    <img src="{{ '/assets/img/transmission.webp' | relative_url }}"
+         alt="Fig. 6. Calculated transmitted power at frame–panel joints. Blue indicates positive values and red negative values. The largest positive value is near the first cross member."
+         width="1000" height="790" loading="lazy"
+         style="display: block; width: 100%; height: auto; background: white;">
+  </a>
 </figure>
-{% endif %}
 
 <div class="ka-paper">
   <div class="ka-paper-label">Selected Publications</div>
@@ -610,20 +598,19 @@ of vehicle development.
   <span>Structural Design</span>
 </div>
 
-{% assign video04 = site.static_files | where: "path", "/assets/video/automotive.mp4" | first %}
-{% if video04 %}
-<figure class="ka-video">
-  <video controls muted playsinline loop preload="metadata"
-         aria-label="Vibrational energy flow in structural frame layouts">
-    <source src="{{ video04.path | relative_url }}" type="video/mp4">
-    <a href="{{ video04.path | relative_url }}">Download video</a>
-  </video>
+<figure class="ka-video" style="margin: 26px auto;">
+  <a href="{{ '/assets/img/automotive.webp' | relative_url }}" target="_blank" rel="noopener">
+    <img src="{{ '/assets/img/automotive.webp' | relative_url }}"
+         width="1942" height="1308" loading="lazy" decoding="async"
+         alt="Six views of a vehicle body model show energy flowing from the left front suspension through the frame and first cross member into the front floor panel."
+         style="display: block; width: 100%; height: auto; background: white;">
+  </a>
   <figcaption>
-    Influence of frame layout on vibrational energy
-    propagation in a simplified structural model.
+    Instantaneous structural intensity in a body-in-white finite element model, 0.08–0.88 ms after excitation.
+    The streamlines show how vibrational energy reaches the front floor panel through the first cross member.
+    <a href="https://doi.org/10.3397/in_2023_0104" target="_blank" rel="noopener noreferrer">Abe, Tanaka &amp; Yamazaki, INTER-NOISE 2023, Fig. 9</a>.
   </figcaption>
 </figure>
-{% endif %}
 
 <div class="ka-paper">
   <div class="ka-paper-label">Selected Publication</div>
@@ -697,21 +684,6 @@ a mechanical system.
   <span>Energy Redistribution</span>
   <span>Structural Design</span>
 </div>
-
-{% assign video05 = site.static_files | where: "path", "/assets/video/wave-control.mp4" | first %}
-{% if video05 %}
-<figure class="ka-video">
-  <video controls muted playsinline loop preload="metadata"
-         aria-label="Elastic wave propagation controlled by structural geometry">
-    <source src="{{ video05.path | relative_url }}" type="video/mp4">
-    <a href="{{ video05.path | relative_url }}">Download video</a>
-  </video>
-  <figcaption>
-    Influence of structural geometry on elastic
-    wave propagation and energy redistribution.
-  </figcaption>
-</figure>
-{% endif %}
 
 </section>
 
