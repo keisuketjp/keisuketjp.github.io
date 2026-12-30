@@ -1644,7 +1644,10 @@ But let's throw in a &lt;b&gt;tag&lt;/b&gt;.
 
       if (name === '_ga' || name.startsWith('_ga_')) {
         document.cookie =
-          name + '=; Max-Age=0; Path=/';
+           name + '=; Max-Age=0; Path=/';
+
+document.cookie =
+  name + '=; Max-Age=0; Path=/; Domain=' + location.hostname;
       }
 
     });
