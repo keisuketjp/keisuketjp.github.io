@@ -87,8 +87,9 @@ Areas of responsibility:
 ## Honors and Awards
 
 **2024**  
-Asahara Science Award  
-Society of Automotive Engineers of Japan (JSAE)
+Asahara Prize Academic Encouragement Award  
+Society of Automotive Engineers of Japan (JSAE)  
+[SUBARU Feature Article (English)](https://www.subaru.co.jp/en/csr/activity/07/)
 
 **2024**  
 President's Award  
