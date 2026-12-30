@@ -489,7 +489,119 @@ footer :focus-visible {
   window.alFolio = {
     compatBootstrap: false
   };
-</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <dialog id="ka-cookie" aria-labelledby="ka-cookie-title" style="position:fixed;inset:0;margin:auto;width:min(90vw,440px);max-height:85vh;padding:24px;border:0;border-top:5px solid #ffcb05;border-radius:10px;background:white;color:#00274c;box-shadow:0 6px 40px #0003;line-height:1.55"> <strong id="ka-cookie-title"> Privacy &amp; cookies </strong> <p style="color:#00274c;margin:12px 0"> With your permission, this site uses Google Analytics cookies to measure visits, pages viewed and link clicks. Google processes this data. You can decline and still use the entire site. Your choice is stored in this browser. Change it anytime under Cookie settings. </p> <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" style="color:#00558c;text-decoration:underline"> How Google uses data </a> <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px"> <button type="button" id="ka-no" style="background:#00274c;color:white;border:0;border-radius:5px;padding:10px 14px;cursor:pointer"> Decline </button> <button type="button" id="ka-yes" style="background:#00274c;color:white;border:0;border-radius:5px;padding:10px 14px;cursor:pointer"> Allow analytics </button> </div> </dialog> <script>
+(function () {
+
+  const id = 'G-HDLWZ0LDV0';
+  const key = 'ka-analytics-v1';
+  const box = document.getElementById('ka-cookie');
+
+  const edit = document.createElement('button');
+
+  edit.type = 'button';
+  edit.textContent = 'Cookie settings';
+
+  edit.style.cssText =
+    'background:none;color:inherit;border:0;text-decoration:underline;cursor:pointer;font:inherit';
+
+  (document.querySelector('footer .container') ||
+    document.body).appendChild(edit);
+
+  edit.onclick = function () {
+    box.showModal();
+  };
+
+  let active = false;
+
+  function start() {
+
+    if (active) return;
+
+    active = true;
+
+    window['ga-disable-' + id] = false;
+
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      window.dataLayer.push(arguments);
+    }
+
+    gtag('consent', 'default', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+
+    gtag('js', new Date());
+
+    gtag('config', id, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+
+    const tag = document.createElement('script');
+
+    tag.async = true;
+
+    tag.src =
+      'https://www.googletagmanager.com/gtag/js?id=' + id;
+
+    document.head.appendChild(tag);
+  }
+
+  function choose(value) {
+
+    try {
+      localStorage.setItem(key, value);
+    } catch (e) {}
+
+    box.close();
+
+    if (value === 'yes') {
+      start();
+      return;
+    }
+
+    window['ga-disable-' + id] = true;
+
+    document.cookie.split(';').forEach(function (part) {
+
+      const name = part.trim().split('=')[0];
+
+      if (name === '_ga' || name.startsWith('_ga_')) {
+        document.cookie =
+          name + '=; Max-Age=0; Path=/';
+      }
+
+    });
+
+    if (active) location.reload();
+  }
+
+  document.getElementById('ka-yes').onclick = function () {
+    choose('yes');
+  };
+
+  document.getElementById('ka-no').onclick = function () {
+    choose('no');
+  };
+
+  let choice;
+
+  try {
+    choice = localStorage.getItem(key);
+  } catch (e) {}
+
+  if (choice === 'yes') {
+    start();
+  } else if (choice !== 'no') {
+    box.showModal();
+  }
+
+})();
+</script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
     addBackToTop();
   </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
 // get the ninja-keys element
