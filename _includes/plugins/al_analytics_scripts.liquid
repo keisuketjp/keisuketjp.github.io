@@ -1,13 +1,14 @@
 <dialog id="ka-cookie" aria-labelledby="ka-cookie-title"
- style="position:fixed;inset:0;margin:auto;width:min(90vw,440px);max-height:85vh;padding:24px;border:0;border-top:5px solid #ffcb05;border-radius:10px;background:white;color:#00274c;box-shadow:0 6px 40px #0003;line-height:1.55">
+  style="position:fixed;inset:0;margin:auto;width:min(90vw,440px);max-height:85vh;padding:24px;border:0;border-top:5px solid #ffcb05;border-radius:10px;background:white;color:#00274c;box-shadow:0 6px 40px #0003;line-height:1.55">
 
   <strong id="ka-cookie-title">
     Privacy &amp; cookies
   </strong>
 
   <p style="color:#00274c;margin:12px 0">
-    With your permission, this site uses Google Analytics
-    cookies to measure visits, pages viewed and link clicks.
+    With your permission, this site uses Google Analytics cookies
+    to measure visits, page views, video playback, link clicks
+    and interactions with publications.
     Google processes this data.
     You can decline and still use the entire site.
     Your choice is stored in this browser.
@@ -40,11 +41,22 @@
 </dialog>
 
 <script>
-(function () {
+(() => {
+
+  /* ========================================
+     01. Google Analytics configuration
+     ======================================== */
 
   const id = 'G-HDLWZ0LDV0';
   const key = 'ka-analytics-v1';
+
   const box = document.getElementById('ka-cookie');
+
+  let active = false;
+
+  /* ========================================
+     02. Cookie settings button
+     ======================================== */
 
   const edit = document.createElement('button');
 
@@ -55,13 +67,34 @@
     'background:none;color:inherit;border:0;text-decoration:underline;cursor:pointer;font:inherit';
 
   (document.querySelector('footer .container') ||
-    document.body).appendChild(edit);
+    document.body).append(edit);
 
-  edit.onclick = function () {
-    box.showModal();
-  };
+  edit.onclick = () => box.showModal();
 
-  let active = false;
+  /* ========================================
+     03. GA4 event function
+     ======================================== */
+
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+
+  function track(name, item) {
+
+    if (active && item) {
+
+      gtag('event', name, {
+        send_to: id,
+        ka_item: item.slice(0, 100)
+      });
+
+    }
+
+  }
+
+  /* ========================================
+     04. Start analytics after consent
+     ======================================== */
 
   function start() {
 
@@ -72,10 +105,6 @@
     window['ga-disable-' + id] = false;
 
     window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      window.dataLayer.push(arguments);
-    }
 
     gtag('consent', 'default', {
       analytics_storage: 'granted',
@@ -98,60 +127,380 @@
     tag.src =
       'https://www.googletagmanager.com/gtag/js?id=' + id;
 
-    document.head.appendChild(tag);
+    document.head.append(tag);
+
+    bindEvents();
+
   }
 
-  function choose(value) {
+  /* ========================================
+     05. Stop analytics and delete GA cookies
+     ======================================== */
 
-    try {
-      localStorage.setItem(key, value);
-    } catch (e) {}
+  function stop() {
 
-    box.close();
+    const wasActive = active;
 
-    if (value === 'yes') {
-      start();
-      return;
-    }
+    active = false;
 
     window['ga-disable-' + id] = true;
 
-    document.cookie.split(';').forEach(function (part) {
+    for (const part of document.cookie.split(';')) {
 
       const name = part.trim().split('=')[0];
 
       if (name === '_ga' || name.startsWith('_ga_')) {
-        document.cookie =
-           name + '=; Max-Age=0; Path=/';
 
-document.cookie =
-  name + '=; Max-Age=0; Path=/; Domain=' + location.hostname;
+        const clear =
+          name + '=; Max-Age=0; Path=/';
+
+        document.cookie = clear;
+
+        document.cookie =
+          clear + '; Domain=' + location.hostname;
+
       }
+
+    }
+
+    if (wasActive) location.reload();
+
+  }
+
+  /* ========================================
+     06. Website event tracking
+     ======================================== */
+
+  function bindEvents() {
+
+    const paper = el =>
+      el.closest('.bibliography [id]')?.id;
+
+    document.addEventListener('click', e => {
+
+      const a = e.target.closest('article a[href]');
+
+      if (!a) return;
+
+      const url = new URL(a.href);
+
+      const host = url.hostname;
+
+      const label =
+        a.textContent.trim().toUpperCase();
+
+      const topic =
+        a.closest('.ka-section')?.id;
+
+      const item =
+        paper(a) ||
+        url.pathname.split('/').filter(Boolean).pop();
+
+      /* Email */
+
+      if (url.protocol === 'mailto:') {
+
+        return track(
+          'email_click',
+          'university'
+        );
+
+      }
+
+      /* Google Scholar */
+
+      if (host === 'scholar.google.com') {
+
+        return track(
+          'scholar_click',
+          'google_scholar'
+        );
+
+      }
+
+      /* LinkedIn */
+
+      if (host === 'www.linkedin.com') {
+
+        return track(
+          'linkedin_click',
+          'linkedin'
+        );
+
+      }
+
+      /* ResearchGate */
+
+      if (host === 'www.researchgate.net') {
+
+        return track(
+          'researchgate_click',
+          'researchgate'
+        );
+
+      }
+
+      /* Patents */
+
+      if (host === 'patents.google.com') {
+
+        return track(
+          'patent_click',
+          url.pathname.split('/')[2]
+        );
+
+      }
+
+      /* Research images */
+
+      if (topic && a.querySelector('img')) {
+
+        return track(
+          'research_image_open',
+          topic
+        );
+
+      }
+
+      /* PDF links */
+
+      if (
+        label === 'PDF' ||
+        /(?:\.pdf|\/_pdf)\/?$/i.test(url.pathname)
+      ) {
+
+        return track(
+          'paper_pdf_click',
+          item
+        );
+
+      }
+
+      /* HTML links */
+
+      if (label === 'HTML' && paper(a)) {
+
+        return track(
+          'paper_html_click',
+          item
+        );
+
+      }
+
+      /* DOI links */
+
+      if (
+        host === 'doi.org' ||
+        host === 'dx.doi.org'
+      ) {
+
+        track(
+          'paper_doi_click',
+          paper(a) || url.pathname.slice(1)
+        );
+
+      }
+
+    }, true);
+
+    /* ========================================
+       07. BibTeX display tracking
+       ======================================== */
+
+    document.querySelectorAll(
+      '.publications div.bibtex'
+    ).forEach(panel => {
+
+      let open =
+        panel.classList.contains('open');
+
+      new MutationObserver(() => {
+
+        const now =
+          panel.classList.contains('open');
+
+        if (now && !open) {
+
+          track(
+            'paper_bib_open',
+            paper(panel)
+          );
+
+        }
+
+        open = now;
+
+      }).observe(panel, {
+
+        attributes: true,
+        attributeFilter: ['class']
+
+      });
 
     });
 
-    if (active) location.reload();
+    /* ========================================
+       08. Research video tracking
+       ======================================== */
+
+    document.querySelectorAll(
+      '.ka-section video'
+    ).forEach(video => {
+
+      const topic =
+        video.closest('.ka-section').id;
+
+      let started = false;
+      let finished = false;
+
+      function begin() {
+
+        if (started) return;
+
+        started = true;
+
+        track(
+          'research_video_start',
+          topic
+        );
+
+      }
+
+      function progress() {
+
+        if (
+          !started ||
+          finished ||
+          !video.duration
+        ) return;
+
+        const ranges = video.played;
+
+        let seconds = 0;
+
+        for (
+          let i = 0;
+          i < ranges.length;
+          i++
+        ) {
+
+          seconds +=
+            ranges.end(i) - ranges.start(i);
+
+        }
+
+        if (seconds >= video.duration * 0.95) {
+
+          finished = true;
+
+          track(
+            'research_video_95',
+            topic
+          );
+
+        }
+
+      }
+
+      video.addEventListener(
+        'playing',
+        begin
+      );
+
+      video.addEventListener(
+        'timeupdate',
+        progress
+      );
+
+      video.addEventListener(
+        'ended',
+        progress
+      );
+
+      if (
+        !video.paused &&
+        video.readyState >= 3
+      ) begin();
+
+    });
+
   }
 
-  document.getElementById('ka-yes').onclick = function () {
-    choose('yes');
-  };
+  /* ========================================
+     09. Save consent preferences
+     ======================================== */
 
-  document.getElementById('ka-no').onclick = function () {
-    choose('no');
-  };
+  function choose(value) {
 
-  let choice;
+    try {
 
-  try {
-    choice = localStorage.getItem(key);
-  } catch (e) {}
+      localStorage.setItem(key, value);
 
-  if (choice === 'yes') {
-    start();
-  } else if (choice !== 'no') {
-    box.showModal();
+    } catch {}
+
+    box.close();
+
+    if (value === 'yes') {
+
+      start();
+
+    } else {
+
+      stop();
+
+    }
+
   }
+
+  document.getElementById('ka-yes').onclick =
+    () => choose('yes');
+
+  document.getElementById('ka-no').onclick =
+    () => choose('no');
+
+  /* ========================================
+     10. Restore consent preferences
+     ======================================== */
+
+  function sync() {
+
+    let choice;
+
+    try {
+
+      choice = localStorage.getItem(key);
+
+    } catch {}
+
+    if (choice === 'yes') return start();
+
+    stop();
+
+    if (choice !== 'no' && !box.open) {
+
+      box.showModal();
+
+    }
+
+  }
+
+  window.addEventListener('storage', e => {
+
+    if (e.key === key || e.key === null) {
+
+      sync();
+
+    }
+
+  });
+
+  window.addEventListener('pageshow', e => {
+
+    if (e.persisted) sync();
+
+  });
+
+  sync();
 
 })();
 </script>
