@@ -216,7 +216,138 @@ document.addEventListener("DOMContentLoaded", () => {
   update();
 
 });
-</script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+</script> <style id="ka-mobile-content">
+
+@media (max-width: 575.98px) {
+
+  /* ========================================
+     01. Profile photograph
+     ======================================== */
+
+  body article .profile.float-right {
+    float: none !important;
+    width: min(240px, 80%) !important;
+    margin: 18px auto 24px !important;
+  }
+
+  /* ========================================
+     02. Publication and patent buttons
+     ======================================== */
+
+  .publications .links,
+  .publications .pub-navigation,
+  article .patent-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  article .publications .links a.btn,
+  article .publications .pub-navigation a,
+  article .patent-entry .patent-links a {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    max-width: 100%;
+    margin: 0 !important;
+    padding: 7px 12px !important;
+    font-size: 14px !important;
+    line-height: 1.35;
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
+    border: 1px solid #00274C !important;
+    border-radius: 6px;
+    background: #F2F6FA !important;
+    color: #00274C !important;
+    text-decoration: none !important;
+  }
+
+  /* ========================================
+     03. BibTeX and granted patents
+     ======================================== */
+
+  article .publications .links a.bibtex,
+  article .patent-links a[href*="B2/"] {
+    background: #00274C !important;
+    color: #FFCB05 !important;
+  }
+
+  /* ========================================
+     04. BibTeX copy button
+     ======================================== */
+
+  .publications div.bibtex .code-display-wrapper {
+    padding-top: 48px;
+  }
+
+  .publications div.bibtex .copy {
+    opacity: 1 !important;
+    width: 44px;
+    height: 44px;
+    top: 2px;
+    right: 2px;
+    background: #00274C;
+    color: #FFCB05 !important;
+  }
+
+  /* ========================================
+     05. BibTeX automatic line wrapping
+     ======================================== */
+
+  .publications div.bibtex pre,
+  .publications div.bibtex pre code {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    text-align: left;
+  }
+
+  /* ========================================
+     06. Research videos and images
+     ======================================== */
+
+  article .ka-video > a {
+    display: block;
+  }
+
+  article .ka-video > a::after,
+  article .ka-video > video + figcaption::before {
+    display: block;
+    font-size: 14px;
+    text-align: center;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  article .ka-video > a::after {
+    content: "Open full-size image ↗";
+    padding: 12px 0;
+    text-decoration: underline;
+  }
+
+  article .ka-video > video + figcaption::before {
+    content: "Use the full-screen button for a closer look.";
+    margin-bottom: 6px;
+  }
+
+  /* ========================================
+     07. Awards and official announcements
+     ======================================== */
+
+  article > p > a[href*="subaru.co.jp/"],
+  article > p > a[href*="jsae.or.jp/press/"] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    line-height: 1.4;
+    max-width: 100%;
+  }
+
+}
+
+</style> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
   :root {
     --max-content-width: 930px;
   }
