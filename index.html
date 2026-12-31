@@ -58,6 +58,164 @@
     ]
   }
 }
+</script> <style id="ka-mobile">
+
+@media (max-width: 575.98px) {
+
+  /* Back to top button */
+
+  #back-to-top {
+    width: 48px !important;
+    height: 48px !important;
+    right: 14px !important;
+    background: #00274C !important;
+    color: #FFCB05 !important;
+    border: 2px solid currentColor;
+    box-sizing: border-box;
+    display: grid !important;
+    place-items: center;
+  }
+
+  #back-to-top:not(.hidden) {
+    bottom: calc(var(--ka-footer, 44px) + 12px) !important;
+  }
+
+  #back-to-top.hidden {
+    pointer-events: none;
+  }
+
+  #back-to-top svg {
+    width: 30px !important;
+    height: 30px !important;
+    margin: 0 !important;
+  }
+
+  /* Mobile navigation */
+
+  #navbar {
+    opacity: 1 !important;
+    background: #00274C !important;
+  }
+
+  #navbar .navbar-toggler {
+    min-width: 46px;
+    min-height: 44px;
+  }
+
+  #navbarNav {
+    max-height: calc(100vh - 80px - var(--ka-footer, 44px));
+    max-height: calc(100dvh - 80px - var(--ka-footer, 44px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  #navbarNav li {
+    width: 100%;
+  }
+
+  #navbarNav a.nav-link,
+  #navbarNav #search-toggle,
+  #navbarNav #light-toggle {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 46px;
+    padding: 8px 12px !important;
+    gap: 10px;
+    font-size: 16px;
+    transform: none;
+    justify-content: flex-start;
+  }
+
+  /* Active page */
+
+  #navbarNav .active a.nav-link {
+    box-shadow: inset 3px 0 #FFCB05 !important;
+  }
+
+  /* Search and theme buttons */
+
+  #navbarNav #search-toggle .nav-link {
+    font-size: 0;
+    padding: 0 !important;
+  }
+
+  #navbarNav #search-toggle i,
+  #navbarNav #light-toggle i,
+  #navbarNav #light-toggle i::before,
+  #navbarNav #light-toggle i::after {
+    color: #FFCB05 !important;
+    font-size: 17px;
+  }
+
+  #search-toggle::after {
+    content: "Search";
+  }
+
+  #light-toggle::after {
+    content: "Theme";
+  }
+
+}
+
+</style> <script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const mobile = matchMedia("(max-width: 575.98px)");
+
+  const footer = document.querySelector(
+    "footer.fixed-bottom"
+  );
+
+  const search = document.querySelector(
+    "ninja-keys"
+  );
+
+  const slot = document.createElement("span");
+
+  slot.slot = "footer";
+  slot.hidden = true;
+
+  function update() {
+
+    if (mobile.matches) {
+
+      if (footer) {
+
+        document.documentElement.style.setProperty(
+          "--ka-footer",
+          Math.ceil(
+            footer.getBoundingClientRect().height
+          ) + "px"
+        );
+
+      }
+
+      if (search && !slot.isConnected) {
+        search.append(slot);
+      }
+
+    } else {
+
+      slot.remove();
+
+      document.documentElement.style.removeProperty(
+        "--ka-footer"
+      );
+
+    }
+
+  }
+
+  mobile.addEventListener("change", update);
+
+  if (footer) {
+    new ResizeObserver(update).observe(footer);
+  }
+
+  update();
+
+});
 </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
   :root {
     --max-content-width: 930px;
