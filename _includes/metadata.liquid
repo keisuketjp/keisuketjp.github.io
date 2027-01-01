@@ -16,7 +16,7 @@
 
   {% when '/' %}
 
-    {% assign seo_title = 'Keisuke Abe, Ph.D. | Structural Dynamics & Automotive NVH' %}
+    {% assign seo_title = 'Keisuke Abe, Ph.D.' %}
 
     {% assign seo_desc = 'Keisuke Abe studies how vibrational energy travels through structures at the University of Michigan. His work focuses on automotive noise and vibration control.' %}
 
@@ -59,18 +59,11 @@
 
 <!-- Basic SEO -->
 
-{% assign search_title = seo_title %}
-{% assign search_desc = seo_desc %}
-{% if seo_path == '/' %}
-  {% assign search_title = 'Keisuke Abe, Ph.D. (阿部啓介) | Structural Dynamics & Automotive NVH' %}
-  {% assign search_desc = 'Keisuke Abe (阿部啓介) researches structural intensity and automotive noise and vibration control at the University of Michigan (ミシガン大学) and SUBARU.' %}
-{% endif %}
-
-<title>{{ search_title | escape }}</title>
+<title>{{ seo_title | escape }}</title>
 
 <meta name="author" content="Keisuke Abe">
 
-<meta name="description" content="{{ search_desc | strip | escape }}">
+<meta name="description" content="{{ seo_desc | strip | escape }}">
 
 <!-- Open Graph Protocol -->
 
